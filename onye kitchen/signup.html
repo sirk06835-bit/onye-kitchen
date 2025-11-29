@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Onye Kitchen</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Onye Kitchen Logo" style="height:60px; vertical-align:middle;"> Onye Kitchen
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="menu.html">Menu</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <h1>Customer Sign Up</h1>
+
+  <input type="text" id="name" placeholder="Full Name" />
+  <input type="email" id="email" placeholder="Email Address" />
+  <input type="text" id="phone" placeholder="Phone Number" />
+  
+  <button onclick="saveCustomer()">Submit</button>
+
+  <h2>Customer Records</h2>
+  <div id="records"></div>
+
+  <script>
+    function saveCustomer(){
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+
+      if(!name || !email || !phone){
+        alert('Please fill all fields');
+        return;
+      }
+
+      let customers = JSON.parse(localStorage.getItem('customers')) || [];
+      customers.push({ name, email, phone });
+      localStorage.setItem('customers', JSON.stringify(customers));
+
+      displayRecords();
+    }
+
+    function displayRecords(){
+      let customers = JSON.parse(localStorage.getItem('customers')) || [];
+      let html = '';
+
+      customers.forEach((c, i) => {
+        html += `<p><strong>${i+1}. ${c.name}</strong> - ${c.email} - ${c.phone}</p>`;
+      });
+
+      document.getElementById('records').innerHTML = html;
+    }
+
+    displayRecords();
+  </script>
+
+  <footer>© 2025 Onye Kitchen</footer>
+</body>
+</html>s
